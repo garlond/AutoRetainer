@@ -60,6 +60,25 @@ public static unsafe class RetainerTable
                             }
                             P.TaskManager.Enqueue(RetainerHandlers.SelectQuit);
                         }
+                        // Withdraw non-plan items icon
+                        ImGui.SameLine();
+                        ImGui.PushFont(UiBuilder.IconFont);
+                        ImGuiEx.Text(FontAwesomeIcon.Download.ToIconString());
+                        ImGui.PopFont();
+                        ImGuiEx.Tooltip($"Withdraw items not matching plan \"{plan.Name}\"." +
+                                        (Utils.GetReachableRetainerBell(false) != null ? "\nClick to Withdraw." : ""));
+                        if(ImGui.IsItemClicked())
+                        {
+                            if(!Svc.Condition[Dalamud.Game.ClientState.Conditions.ConditionFlag.OccupiedSummoningBell])
+                                TaskInteractWithNearestBell.Enqueue();
+                            P.TaskManager.Enqueue(() => RetainerListHandlers.SelectRetainerByName(ret.Name.ToString()));
+                            TaskWithdrawNonPlanItems.EnqueueNew(plan);
+                            if(C.RetainerMenuDelay > 0)
+                            {
+                                TaskWaitSelectString.Enqueue(C.RetainerMenuDelay);
+                            }
+                            P.TaskManager.Enqueue(RetainerHandlers.SelectQuit);
+                        }
                     }
                 }
                 if(adata.WithdrawGil)

@@ -18,6 +18,9 @@ public class EntrustManager : InventoryManagementBase
         ImGuiEx.TextWrapped("Use advanced entrust manager to entrust specific items to specific retainers. In this window you can configure specific plans; then, you can assign entrust plans to your retainers in retainer configuration window.");
         ImGui.Checkbox("Enable", ref C.EnableEntrustManager);
         ImGui.Checkbox("Output entrusted items into chat", ref C.EnableEntrustChat);
+        ImGui.SetNextItemWidth(200f);
+        ImGuiEx.SliderInt("Max non-plan items per retainer", ref C.MaxWithdrawNonPlanItemsPerRetainer, 1, 140);
+        ImGuiEx.HelpMarker("Limits how many items are withdrawn from each retainer at once. Set to 140 to allow the full retainer inventory.");
         var selectedPlan = C.EntrustPlans.FirstOrDefault(x => x.Guid == SelectedGuid);
 
         ImGuiEx.InputWithRightButtonsArea(() =>
