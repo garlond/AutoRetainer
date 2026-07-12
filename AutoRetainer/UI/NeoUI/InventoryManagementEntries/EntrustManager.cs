@@ -19,8 +19,12 @@ public class EntrustManager : InventoryManagementBase
         ImGui.Checkbox("Enable", ref C.EnableEntrustManager);
         ImGui.Checkbox("Output entrusted items into chat", ref C.EnableEntrustChat);
         ImGui.SetNextItemWidth(200f);
+        ImGui.SetNextItemWidth(200f);
         ImGuiEx.SliderInt("Max non-plan items per retainer", ref C.MaxWithdrawNonPlanItemsPerRetainer, 1, 140);
         ImGuiEx.HelpMarker("Limits how many items are withdrawn from each retainer at once. Set to 140 to allow the full retainer inventory.");
+        ImGui.SetNextItemWidth(200f);
+        ImGuiEx.SliderInt("Inventory operation timeout (ms)", ref C.InventoryTimeout, 300, 5000);
+        ImGuiEx.HelpMarker("How long to wait before considering an inventory operation stuck. Higher values are safer for slow connections.");
         var selectedPlan = C.EntrustPlans.FirstOrDefault(x => x.Guid == SelectedGuid);
 
         ImGuiEx.InputWithRightButtonsArea(() =>

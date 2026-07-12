@@ -385,7 +385,7 @@ internal static unsafe class TaskEntrustDuplicates
             {
                 RequestEntrustQuantity = (int)toEntrustFromStack;
                 CapturedInventoryState = Utils.GetCapturedInventoryState(allowedSourceInventories);
-                EzThrottler.Throttle("InventoryTimeout", 5000, true);
+                EzThrottler.Throttle("InventoryTimeout", C.InventoryTimeout, true);
                 InternalLog.Debug($"Entrusting crystals from slot: {i}/{type} - {ExcelItemHelper.GetName(slot->ItemId, true)} quantuity = {toEntrustFromStack}");
                 printToChat();
                 P.Memory.RetainerItemCommandDetour(InventorySpaceManager.AgentRetainerItemCommandModule, (uint)i, type, 0, command);
@@ -395,7 +395,7 @@ internal static unsafe class TaskEntrustDuplicates
                 if(item->Quantity <= 1 || item->Quantity == toEntrustFromStack)
                 {
                     CapturedInventoryState = Utils.GetCapturedInventoryState(allowedSourceInventories);
-                    EzThrottler.Throttle("InventoryTimeout", 5000, true);
+                    EzThrottler.Throttle("InventoryTimeout", C.InventoryTimeout, true);
                     InternalLog.Debug($"Entrusting from slot: {i}/{type} - {ExcelItemHelper.GetName(slot->ItemId, true)} quantuity = all");
                     printToChat();
                     P.Memory.RetainerItemCommandDetour(InventorySpaceManager.AgentRetainerItemCommandModule, (uint)i, type, 0, command);
@@ -405,7 +405,7 @@ internal static unsafe class TaskEntrustDuplicates
                     //partial entrust
                     RequestEntrustQuantity = (int)toEntrustFromStack;
                     CapturedInventoryState = Utils.GetCapturedInventoryState(allowedSourceInventories);
-                    EzThrottler.Throttle("InventoryTimeout", 5000, true);
+                    EzThrottler.Throttle("InventoryTimeout", C.InventoryTimeout, true);
                     InternalLog.Debug($"Entrusting from slot: {i}/{type} - {ExcelItemHelper.GetName(slot->ItemId, true)} quantuity = {toEntrustFromStack}");
                     printToChat();
                     P.Memory.RetainerItemCommandDetour(InventorySpaceManager.AgentRetainerItemCommandModule, (uint)i, type, 0, quantityCommand);

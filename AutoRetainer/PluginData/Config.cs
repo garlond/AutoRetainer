@@ -256,6 +256,7 @@ internal unsafe class Config
     public bool EnableEntrustManager = true;
     public bool EnableEntrustChat = false;
     public int MaxWithdrawNonPlanItemsPerRetainer = 140;
+    public int InventoryTimeout = 5000;
 
     public bool HETWhenDisabled = false;
     public bool UseTitleScreenButton = false;
