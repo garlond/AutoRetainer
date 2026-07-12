@@ -255,6 +255,7 @@ internal unsafe class Config
     public bool ConnectionErrorsBlacklist = true;
     public bool EnableEntrustManager = true;
     public bool EnableEntrustChat = false;
+    public int MaxWithdrawNonPlanItemsPerRetainer = 140;
 
     public bool HETWhenDisabled = false;
     public bool UseTitleScreenButton = false;

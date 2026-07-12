@@ -195,6 +195,35 @@ internal unsafe class RetainerListOverlay : Window
             ImGuiEx.Tooltip("Reverse run a specific entrust plan (withdraw items according to entrust plan from retainers)");
 
             ImGui.SameLine();
+            if(ImGuiEx.IconButton($"{FontAwesomeIcon.Download.ToIconString()}##WithdrawNonPlan"))
+            {
+                for(var i = 0; i < GameRetainerManager.Count; i++)
+                {
+                    var ret = GameRetainerManager.Retainers[i];
+                    if(ret.Available)
+                    {
+                        var adata = Utils.GetAdditionalData(Data.CID, ret.Name);
+                        var selectedPlan = C.EntrustPlans.FirstOrDefault(x => x.Guid == adata.EntrustPlan);
+                        if(selectedPlan != null)
+                        {
+                            P.TaskManager.Enqueue(() => RetainerListHandlers.SelectRetainerByName(ret.Name.ToString()));
+                            TaskWithdrawNonPlanItems.EnqueueNew(selectedPlan);
+                            if(C.RetainerMenuDelay > 0)
+                            {
+                                TaskWaitSelectString.Enqueue(C.RetainerMenuDelay);
+                            }
+                            P.TaskManager.Enqueue(RetainerHandlers.SelectQuit);
+                        }
+                        else
+                        {
+                            Notify.Error($"No entrust plan found for retainer {ret.Name}");
+                        }
+                    }
+                }
+            }
+            ImGuiEx.Tooltip("Withdraw non-plan items from all retainers");
+
+            ImGui.SameLine();
             if(ImGuiEx.IconButton($"{Lang.IconGil}##WithdrawGil"))
             {
                 for(var i = 0; i < GameRetainerManager.Count; i++)

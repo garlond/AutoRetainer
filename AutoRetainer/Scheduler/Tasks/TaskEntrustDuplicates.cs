@@ -334,13 +334,15 @@ internal static unsafe class TaskEntrustDuplicates
     }
 
     /// <summary>
-    /// 
+    /// Moves a slot's items to/from the retainer inventory.
+    /// Auto-detects direction: player→retainer uses EntrustToRetainer, retainer→player uses RetrieveFromRetainer.
     /// </summary>
-    /// <param name="item"></param>
-    /// <param name="toEntrustFromStack"></param>
-    /// <param name="i">slot id</param>
-    /// <param name="type"></param>
-    private static void MoveSlotFromToRetainerInventoryUnsafe(InventoryItem* item, int toEntrustFromStack, int i, InventoryType type, InventoryType[] allowedSourceInventories)
+    /// <param name="item">Pointer to the inventory item</param>
+    /// <param name="toEntrustFromStack">Quantity to move from this stack</param>
+    /// <param name="i">Slot index within the container</param>
+    /// <param name="type">Source inventory type (player or retainer)</param>
+    /// <param name="allowedSourceInventories">Source inventories for stuck-detection</param>
+    internal static void MoveSlotFromToRetainerInventoryUnsafe(InventoryItem* item, int toEntrustFromStack, int i, InventoryType type, InventoryType[] allowedSourceInventories)
     {
         RetainerItemCommand command;
         RetainerItemCommand quantityCommand;
@@ -372,7 +374,12 @@ internal static unsafe class TaskEntrustDuplicates
             var slot = InventoryManager.Instance()->GetInventoryContainer(type)->GetInventorySlot(i);
             void printToChat()
             {
-                if(C.EnableEntrustChat && ExcelItemHelper.Get(slot->ItemId) != null) Svc.Chat.Print(new SeStringBuilder().Append("Entrusting: ").Append([new ItemPayload(slot->ItemId, slot->Flags.HasFlag(InventoryItem.ItemFlags.HighQuality))]).Append(ExcelItemHelper.GetName(slot->ItemId)).Append([RawPayload.LinkTerminator]).Build());
+                if(C.EnableEntrustChat && ExcelItemHelper.Get(slot->ItemId) != null)
+                {
+                    var isRetainerSource = type.EqualsAny(Utils.RetainerEntireInventory);
+                    var verb = isRetainerSource ? "Withdrawing: " : "Entrusting: ";
+                    Svc.Chat.Print(new SeStringBuilder().Append(verb).Append([new ItemPayload(slot->ItemId, slot->Flags.HasFlag(InventoryItem.ItemFlags.HighQuality))]).Append(ExcelItemHelper.GetName(slot->ItemId)).Append([RawPayload.LinkTerminator]).Build());
+                }
             }
             if(type == InventoryType.Crystals || type == InventoryType.RetainerCrystals)
             {
